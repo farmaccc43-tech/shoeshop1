@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard Pro</title>
+    <link rel="stylesheet" href="./src/css/admin.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="admin-container">
+      <aside class="sidebar">
+        <h2><span></span> DASHBOARD</h2>
+
+        <nav>
+          <button
+            onclick="
+              setActive(this);
+              loadProducts();
+            "
+            class="active"
+          >
+            Sản phẩm
+          </button>
+          <button
+            onclick="
+              setActive(this);
+              loadOrders();
+            "
+          >
+            Đơn hàng
+          </button>
+          <button
+            onclick="
+              setActive(this);
+              loadUsers();
+            "
+          >
+            Người dùng
+          </button>
+          <button
+            onclick="
+              setActive(this);
+              loadRevenue();
+            "
+          >
+            Doanh thu
+          </button>
+          <button
+            onclick="
+              setActive(this);
+              loadMessages();
+            "
+          >
+            Tin nhắn khách hàng
+          </button>
+        </nav>
+
+        <button onclick="logoutAdmin()" class="logout">🚪 Đăng xuất</button>
+      </aside>
+
+      <main class="main">
+        <header class="header">
+          <h1>Tổng quan hệ thống</h1>
+          <div class="admin-profile">
+            <span
+              id="current-date"
+              style="color: #64748b; font-size: 0.9rem"
+            ></span>
+          </div>
+        </header>
+
+        <section id="admin-content"></section>
+      </main>
+    </div>
+    <script>
+      function setActive(el) {
+        document
+          .querySelectorAll(".sidebar button")
+          .forEach((btn) => btn.classList.remove("active"));
+        el.classList.add("active");
+      }
+
+      // Hiển thị ngày hiện tại
+      document.getElementById("current-date").innerText =
+        new Date().toLocaleDateString("vi-VN", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+    </script>
+    <script type="module" src="./src/js/admin.js"></script>
+  </body>
+</html>

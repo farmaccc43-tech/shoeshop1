@@ -1,0 +1,517 @@
+.banner-group {
+    background-image: url('../img/banner.png');
+    width: 100%;
+    height: 100vh;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    
+}
+
+/* overlay */
+.banner-group::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* background: rgba(0,0,0,0.6); */
+}
+header{
+    background-color:rgb(0, 0,0,.75);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+}
+header .profile button{
+    background: none;
+    border: none;
+    color: white;
+}
+header .logo img{
+    max-width: 100px;
+}
+/* Cải thiện Dropdown Menu - Xịn và Mượt hơn */
+.dropdown-menu {
+    border-radius: 12px !important; /* Bo góc mềm mại */
+    border: none !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important; /* Đổ bóng sâu, tạo chiều sâu */
+    padding: 8px !important;
+    margin-top: 12px !important; /* Khoảng cách với nút bấm */
+    min-width: 160px;
+    animation: slideDown 0.3s ease; /* Hiệu ứng trượt xuống */
+}
+
+/* Hiệu ứng trượt nhẹ khi menu xuất hiện */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Định dạng từng mục trong menu */
+.dropdown-item {
+    padding: 10px 15px !important;
+    border-radius: 8px !important; /* Bo góc cho từng dòng */
+    transition: all 0.2s ease;
+    font-weight: 500;
+    color: #334155; /* Màu chữ xám đậm */
+}
+
+/* Hiệu ứng khi di chuột vào (Hover) */
+.dropdown-item:hover {
+    background-color: #f1f5f9 !important; /* Màu nền xám cực nhạt */
+    color: #4f46e5 !important; /* Màu tím Indigo chủ đạo */
+    padding-left: 20px !important; /* Hiệu ứng nhảy nhẹ sang phải */
+}
+.nav-item a:hover{
+    background-color: rgba(82, 98, 220, 0.2) ;
+    border-radius: 8px;
+}
+
+/* products */
+.product-list .product-item .content{
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(60, 64, 67, 0.75);
+    
+}
+.product-list .product-item img{
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+}
+/* order form */
+.order-form {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 9999;
+}
+.order-form .content {
+    position: absolute;
+    min-width: 600px;
+    background-color: white;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 10px;
+    padding: 20px;
+}
+.order-form .content img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.order-form .content p {
+    margin: 5px 0;
+}
+/* footer */
+.footer {
+    background: #0f172a;
+    color: white;
+}
+
+.footer h5 {
+    margin-bottom: 15px;
+}
+
+.footer-link {
+    color: #ccc;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: 0.3s;
+}
+
+.footer-link:hover {
+    color: #ff7a00;
+    padding-left: 5px;
+}
+
+.social a {
+    color: white;
+    margin-right: 10px;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.social a:hover {
+    color: #ff7a00;
+    transform: scale(1.2);
+}
+
+.footer-bottom {
+    background: #020617;
+    font-size: 14px;
+}
+
+.search {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.search input {
+    width: 650px;
+    border-radius: 15px;
+    padding: 6px 20px;
+    border: none;
+    outline: none;
+}
+.chat-circle {
+    width: 60px;
+    height: 60px;
+    background: #007bff;
+    color: white;
+    border-radius: 50%;
+    position: fixed;
+    bottom: 60px;
+    right: 25px;
+    text-align: center;
+    line-height: 60px;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.chat-box {
+    width: 300px;
+    height: 380px;
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.chat-header {
+    background: #007bff;
+    color: #fff;
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-content {
+    flex: 1;
+    padding: 8px;
+    overflow-y: auto;
+}
+
+.chat-content p {
+    padding: 7px 10px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    max-width: 80%;
+}
+
+.chat-content .bot {
+    background: #f1f1f1;
+    align-self: flex-start;
+}
+
+.chat-content .user {
+    background: #007bff;
+    color: white;
+    align-self: flex-end;
+}
+
+.chat-input {
+    display: flex;
+    border-top: 1px solid #ccc;
+}
+
+.chat-input input {
+    flex: 1;
+    border: none;
+    padding: 8px;
+    outline: none;
+}
+
+.chat-input button {
+    width: 50px;
+    border: none;
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+/* CONTACT BUTTON */
+
+.floating-contact {
+  position: fixed;
+  right: 20px;
+  bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 9999;
+}
+
+.zalo-btn,
+.messenger-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.zalo-btn:hover,
+.messenger-btn:hover {
+  transform: scale(1.1);
+}
+
+.zalo-btn img {
+  width: 35px;
+}
+
+.messenger-btn i {
+  font-size: 32px;
+  color: #0084ff;
+}
+
+/* CHATBOX */
+
+.chatbox {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 320px;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  z-index: 9999;
+}
+
+.chat-header {
+  background: #2563eb;
+  color: white;
+  padding: 15px;
+  font-weight: bold;
+}
+
+.chat-body {
+  height: 300px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #f1f5f9;
+}
+
+.user-msg {
+  background: #2563eb;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  width: fit-content;
+  margin-left: auto;
+  max-width: 80%;
+}
+
+.bot-msg {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  width: fit-content;
+  max-width: 80%;
+}
+
+.chat-footer {
+  display: flex;
+}
+
+.chat-footer input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  outline: none;
+}
+
+.chat-footer button {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 10px 15px;
+}
+/* TOGGLE BUTTON */
+
+.chat-toggle{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:#2563eb;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  cursor:pointer;
+  z-index:9999;
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* CHATBOX */
+
+.chatbox{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:340px;
+  height:500px;
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 5px 25px rgba(0,0,0,0.25);
+  z-index:9999;
+  display:flex;
+  flex-direction:column;
+}
+
+/* HIDE */
+
+.hidden{
+  display:none;
+}
+
+/* HEADER */
+
+.chat-header{
+  background:#2563eb;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:bold;
+}
+
+#close-chat{
+  border:none;
+  background:none;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* BODY */
+
+.chat-body{
+  flex:1;
+  overflow-y:auto;
+  padding:4px;
+  background:#f1f5f9;
+}
+
+/* MESSAGE */
+
+.user-msg{
+  background:#2563eb;
+  color:white;
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:10px;
+  margin-left:auto;
+  width:fit-content;
+  max-width:80%;
+}
+
+.bot-msg{
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:10px;
+  width:fit-content;
+  max-width:80%;
+}
+
+/* FOOTER */
+
+.chat-footer{
+  display:flex;
+  border-top:1px solid #ddd;
+}
+
+.chat-footer input{
+  flex:1;
+  border:none;
+  padding:12px;
+  outline:none;
+}
+
+.chat-footer button{
+  border:none;
+  background:#2563eb;
+  color:white;
+  padding:12px 18px;
+}
+
+
+/* FIX ALIGN CONTACT BUTTON */
+
+.floating-contact{
+  position:fixed;
+  right:20px;
+  bottom:100px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  z-index:9998;
+}
+
+.zalo-btn,
+.messenger-btn{
+  width:60px;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.zalo-btn img{
+  width:34px;
+  height:34px;
+}
+
+.messenger-btn i{
+  font-size:32px;
+  color:#0084ff;
+}
+
+.chat-toggle{
+  right:20px;
+  bottom:20px;
+}
+
+.chatbox{
+  right:20px;
+  bottom:20px;
+}

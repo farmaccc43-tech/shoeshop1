@@ -1,0 +1,169 @@
+:root {
+    --primary-color: #2563eb;
+    --bg-color: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --card-bg: #ffffff;
+    --accent-red: #ef4444;
+}
+
+:root {
+    --primary-color: #2563eb;
+    --bg-color: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --card-bg: #ffffff;
+    --accent-red: #ef4444;
+    --status-pending: #f59e0b;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px 0;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Header */
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.order-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.summary-card {
+    background: var(--card-bg);
+    padding: 12px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--accent-red);
+}
+
+.summary-card .label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.summary-card .amount {
+    color: var(--accent-red);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* Danh sách đơn hàng */
+.order-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Item Đơn hàng - Fix ảnh lệch và to */
+.order-item {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    align-items: center; /* Căn giữa theo chiều dọc */
+}
+
+.order-item:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* Khung ảnh sản phẩm */
+.order-img {
+    width: 120px; /* Cố định chiều rộng ảnh */
+    height: 120px;
+    flex-shrink: 0; /* Không cho ảnh bị bóp méo */
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.order-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ảnh không bị cắt, giữ đúng tỷ lệ */
+}
+
+/* Thông tin đơn hàng */
+.order-info {
+    flex-grow: 1; /* Chiếm hết phần còn lại */
+}
+
+.order-info h3 {
+    font-size: 1.1rem;
+    margin: 0 0 8px 0;
+    color: var(--text-main);
+}
+
+.order-detail-line {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: var(--text-muted);
+}
+
+.order-detail-line b {
+    color: var(--text-main);
+}
+
+.order-status {
+    font-size: 0.85rem;
+    color: var(--status-pending);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+/* Nút Hủy */
+.btn-cancel {
+    padding: 6px 16px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cancel:hover {
+    background: #fff1f2;
+    color: var(--accent-red);
+    border-color: var(--accent-red);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .order-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .order-img {
+        width: 100%;
+        height: 180px;
+    }
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}

@@ -82,18 +82,47 @@ document.getElementById("admin-content").innerHTML = html;
 
 const addProduct = async ()=>{
 
-const name=document.getElementById("p-name").value;
-const price=Number(document.getElementById("p-price").value);
-const image=document.getElementById("p-image").value;
+const name = document.getElementById("p-name").value.trim();
+const price = document.getElementById("p-price").value.trim();
+const image = document.getElementById("p-image").value.trim();
+
+
+// ===== RÀNG BUỘC =====
+
+// kiểm tra rỗng
+if(!name || !price || !image){
+alert("Vui lòng nhập đầy đủ thông tin sản phẩm");
+return;
+}
+
+// kiểm tra giá
+if(isNaN(price) || Number(price) <= 0){
+alert("Giá sản phẩm không hợp lệ");
+return;
+}
+
+// kiểm tra link ảnh
+if(
+!image.startsWith("http://") &&
+!image.startsWith("https://")
+){
+alert("Link ảnh không hợp lệ");
+return;
+}
 
 await addDoc(collection(db,"products"),{
 name,
-price,
-imageUrl:image,
-createAt:new Date()
+price: Number(price),
+imageUrl: image,
+createAt: new Date()
 });
 
 alert("Thêm sản phẩm thành công");
+
+// reset input
+document.getElementById("p-name").value = "";
+document.getElementById("p-price").value = "";
+document.getElementById("p-image").value = "";
 
 loadProducts();
 
@@ -385,6 +414,7 @@ alert("Đã trả lời khách hàng");
 loadMessages();
 
 };
+
 
 window.loadMessages = loadMessages;
 window.replyMessage = replyMessage;

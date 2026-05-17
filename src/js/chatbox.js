@@ -294,7 +294,7 @@ onSnapshot(q, (snapshot) => {
 
       answeredIds.push(docSnap.id);
 
-      addMessage("👨‍💼 Admin: " + data.answer);
+      addMessage(" Admin: " + data.answer);
 
     }
 
